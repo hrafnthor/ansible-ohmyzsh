@@ -1,6 +1,4 @@
-
-
-- name: "ohmyzsh | plugins | check for local plugin repository"
+- name: "HTH | OMZ | Plugins | Check for local plugin repository"
   ansible.builtin.git:
     repo: "{{ plugin.repository }}"
     dest: "{{ ohmyzsh_path }}/custom/plugins/{{ plugin.name }}"
@@ -10,8 +8,7 @@
   when:
     - plugin.repository is defined
 
-
-- name: "ohmyzsh | plugins | checkout plugin repository"
+- name: "HTH | OMZ | Plugins | Checkout plugin repository"
   become_user: "{{ configuration.user }}"
   ansible.builtin.git:
     repo: "{{ plugin.repository }}"

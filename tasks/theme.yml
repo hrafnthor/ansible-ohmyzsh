@@ -1,17 +1,4 @@
-# -----------------------------------------------------------------------------
-# This file contains tasks related to configuration of a ohmyzsh theme for
-# a specific user.
-#
-# It expects to have access to the following variables:
-#
-#   - 'ohmyzsh_path': points to installation location of ohmyzsh
-#
-#   - 'zshrc_path': points to location of user's .zshrc file
-#
-#   - 'theme': contains input variables related to the theme being configured
-# -----------------------------------------------------------------------------
-
-- name: "ohmyzsh | theme | check for local theme repository"
+- name: "HTH | OMZ | Theme | Check for local theme repository"
   ansible.builtin.git:
     repo: "{{ configuration.theme.repository }}"
     dest: "{{ ohmyzsh_path }}/custom/plugins/{{ configuration.theme.name }}"
@@ -22,7 +9,7 @@
     - configuration.theme is defined
     - configuration.theme.repository is defined
 
-- name: "ohmyzsh | theme | checkout theme repository"
+- name: "HTH | OMZ | Theme | Checkout theme repository"
   become_user: "{{ configuration.user }}"
   ansible.builtin.git:
     repo: "{{ configuration.theme.repository }}"
@@ -34,7 +21,7 @@
     - configuration.theme is defined
     - configuration.theme.repository is defined
 
-- name: "ohmyzsh | theme | set theme in .zshrc"
+- name: "HTH | OMZ | Theme | Set theme in .zshrc"
   ansible.builtin.lineinfile:
     path: "{{ zshrc_path }}"
     regexp: "^ZSH_THEME="
