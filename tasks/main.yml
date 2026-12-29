@@ -1,14 +1,14 @@
-- name: "ohmyzsh | assertion | run assertions"
+- name: "HTH | OMZ | Run assertions"
   ansible.utils.validate:
-    data: "{{ ohmyzsh }}"
+    data: "{{ omz }}"
     criteria: "{{ lookup('file', 'assertions/criteria/ohmyzsh-criteria.json') | from_json }}"
     engine: ansible.utils.jsonschema
   run_once: yes
   delegate_to: localhost
   when:
-    - ohmyzsh is defined
+    - omz is defined
 
-- ansible.builtin.include_tasks: configure.yml
-  loop: "{{ ohmyzsh }}"
+- ansible.builtin.include_tasks: install.yml
+  loop: "{{ omz }}"
   loop_control:
-    loop_var: "configuration"
+    loop_var: "installation"

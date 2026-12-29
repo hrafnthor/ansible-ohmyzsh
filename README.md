@@ -7,8 +7,8 @@ An Ansible role for installing and configuring <a href="https://ohmyz.sh/" targe
 All variables are optional unless otherwise specified:
 
 ```yaml
-ohmyzsh:                                      Array of OhMyZsh configurations per user
-  - user: [string]                            [required] The user who's configuration this is 
+omz:                                          Array of OhMyZsh configurations per user
+  - user: [string]                            [required] The user who's configuration this is
     updates:                                  Defines the update configuration for this user's installation.
       mode: [auto, reminder, disabled]        Sets OhMyZsh update mode. See https://github.com/ohmyzsh/ohmyzsh/wiki/Settings#update-settings.
       frequency: [integer]                    The frequency of updates. See https://github.com/ohmyzsh/ohmyzsh/wiki/Settings#update-settings for more.
@@ -28,7 +28,7 @@ ohmyzsh:                                      Array of OhMyZsh configurations pe
 
 ```yaml
 
-ohmyzsh:
+omz:
   - user: "hrafn"
     updates:
       mode: "auto"

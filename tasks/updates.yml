@@ -1,0 +1,67 @@
+- name: "HTH | OMZ | Updates | Configure update mode"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^zstyle ':omz:update' mode"
+    line: "zstyle ':omz:update' mode {{ updates.mode }}"
+  when:
+    - updates is defined
+    - updates.mode is defined
+
+- name: "HTH | OMZ | Updates | Remove update mode"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^zstyle ':omz:update' mode"
+    state: absent
+  when:
+    - (updates | default({})).mode is undefined
+
+- name: "HTH | OMZ | Updates | Set update frequency"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^zstyle ':omz:update' frequency"
+    line: "zstyle ':omz:update' frequency {{ updates.frequency }}"
+  when:
+    - updates is defined
+    - updates.frequency is defined
+
+- name: "HTH | OMZ | Updates | Remove update frequency"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^zstyle ':omz:update' frequency"
+    state: absent
+  when:
+    - (updates | default({})).frequency is undefined
+
+- name: "HTH | OMZ | Updates | Configure update cooldown"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^zstyle ':omz:update' cooldown"
+    line: "zstyle ':omz:update' cooldown {{ updates.cooldown }}"
+  when:
+    - updates is defined
+    - updates.cooldown is defined
+
+- name: "HTH | OMZ | Updates | Remove update cooldown"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^zstyle ':omz:update' cooldown"
+    state: absent
+  when:
+    - (updates | default({})).cooldown is undefined
+
+- name: "HTH | OMZ | Updates | Configure update verbosity"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^zstyle ':omz:update' verbosity"
+    line: "zstyle ':omz:update' verbosity {{ updates.verbosity }}"
+  when:
+    - updates is defined
+    - updates.verbosity is defined
+
+- name: "HTH | OMZ | Updates | Remove update verbosity"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^zstyle ':omz:update' verbosity"
+    state: absent
+  when:
+    - (updates | default({})).verbosity is undefined

@@ -1,5 +1,5 @@
 {
-    "title": "ohmyzsh",
+    "title": "omz",
     "description": "Validation schema for ohmyzsh input",
     "type": "array",
     "items":
@@ -28,6 +28,11 @@
                     },
                     "frequency":
                     {
+                        "ref": "#/definitions/non-empty-integer"
+                    },
+                    "cooldown":
+                    {
+                        "description": "Configures the cooldown value in days for new updates.",
                         "ref": "#/definitions/non-empty-integer"
                     },
                     "verbosity":
