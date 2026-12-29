@@ -1,28 +1,28 @@
 - name: "HTH | OMZ | Theme | Check for local theme repository"
   ansible.builtin.git:
-    repo: "{{ configuration.theme.repository }}"
-    dest: "{{ ohmyzsh_path }}/custom/plugins/{{ configuration.theme.name }}"
+    repo: "{{ theme.repository }}"
+    dest: "{{ ohmyzsh_path }}/custom/plugins/{{ theme.name }}"
     update: no
   check_mode: yes
   register: ohmyzsh_theme_repo
   when:
-    - configuration.theme is defined
-    - configuration.theme.repository is defined
+    - theme is defined
+    - theme.repository is defined
 
 - name: "HTH | OMZ | Theme | Checkout theme repository"
   become_user: "{{ configuration.user }}"
   ansible.builtin.git:
-    repo: "{{ configuration.theme.repository }}"
-    dest: "{{ ohmyzsh_path }}/custom/themes/{{ configuration.theme.name }}"
-    version: "{{ configuration.theme.version | default(omit) }}"
+    repo: "{{ theme.repository }}"
+    dest: "{{ ohmyzsh_path }}/custom/themes/{{ theme.name }}"
+    version: "{{ theme.version | default(omit) }}"
     depth: 1
   when:
     - ohmyzsh_theme_repo.changed
-    - configuration.theme is defined
-    - configuration.theme.repository is defined
+    - theme is defined
+    - theme.repository is defined
 
 - name: "HTH | OMZ | Theme | Set theme in .zshrc"
   ansible.builtin.lineinfile:
     path: "{{ zshrc_path }}"
     regexp: "^ZSH_THEME="
-    line: "ZSH_THEME=\"{{ configuration.theme.name + '/' + configuration.theme.name if (configuration.theme.iscustom | default(false)) else configuration.theme.name }}\""
+    line: "ZSH_THEME=\"{{ theme.name + '/' + theme.name if (theme.iscustom | default(false)) else theme.name }}\""

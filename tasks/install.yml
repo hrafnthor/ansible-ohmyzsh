@@ -1,0 +1,91 @@
+- name: "HTH | OMZ | Install | Set repository path"
+  ansible.builtin.set_fact:
+    ohmyzsh_path: "/home/{{ installation.user }}/.oh-my-zsh"
+
+- name: "HTH | OMZ | Install | Create repository folder"
+  ansible.builtin.file:
+    path: "{{ ohmyzsh_path }}"
+    owner: "{{ installation.user }}"
+    group: "{{ installation.user }}"
+    modification_time: preserve
+    access_time: preserve
+    state: directory
+    mode: 0755
+
+- name: "HTH | OMZ | Install | Check for local repository"
+  ansible.builtin.git:
+    repo: "https://github.com/ohmyzsh/ohmyzsh.git"
+    dest: "{{ ohmyzsh_path }}"
+    update: no
+  check_mode: yes
+  register: ohmyzsh_local_repo
+
+- name: "HTH | OMZ | Install | Checkout repository"
+  become_user: "{{ installation.user }}"
+  ansible.builtin.git:
+    repo: "https://github.com/ohmyzsh/ohmyzsh.git"
+    dest: "{{ ohmyzsh_path }}"
+    depth: 1
+  when:
+    - ohmyzsh_local_repo.changed
+
+- name: "HTH | OMZ | Install | Set .zshrc path"
+  ansible.builtin.set_fact:
+    zshrc_path: "/home/{{ installation.user }}/.zshrc"
+
+- name: "HTH | OMZ | Install | stat .zshrc"
+  ansible.builtin.stat:
+    path: "{{ zshrc_path }}"
+  register: zshrc
+
+- name: "HTH | OMZ | Install | Create .zshrc"
+  ansible.builtin.file:
+    path: "{{ zshrc_path }}"
+    owner: "{{ installation.user }}"
+    group: "{{ installation.user }}"
+    state: touch
+    mode: 0644
+  when:
+    - not zshrc.stat.exists
+
+- name: "HTH | OMZ | Install | Export 'ZSH' in '.zshrc"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^export ZSH="
+    line: "export ZSH={{ ohmyzsh_path }}"
+
+- name: "HTH | OMZ | Install | Manage update configuration"
+  ansible.builtin.include_tasks: updates.yml
+  vars:
+    updates: "{{ installation.updates }}"
+  when:
+    - installation.updates is defined
+
+- name: "HTH | OMZ | Install | Manage theme"
+  ansible.builtin.include_tasks: theme.yml
+  vars:
+    theme: "{{ installation.theme }}"
+  when:
+    - installation.theme is defined
+
+- name: "HTH | OMZ | Install | Checkout plugins"
+  ansible.builtin.include_tasks: plugins.yml
+  loop: "{{ installation.plugins }}"
+  loop_control:
+    loop_var: plugin
+  when:
+    - installation.plugins is defined
+
+- name: "HTH | OMZ | Install | Configure plugins"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^plugins="
+    line: "plugins=({{ installation.plugins | map(attribute='name') | join(' ') }})"
+  when:
+    - installation.plugins is defined
+
+- name: "HTH | OMZ | Config | Source 'oh-my-zsh.sh' in '.zshrc'"
+  ansible.builtin.lineinfile:
+    path: "{{ zshrc_path }}"
+    regexp: "^source $ZSH/oh-my-zsh.sh"
+    line: "source $ZSH/oh-my-zsh.sh"
