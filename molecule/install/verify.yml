@@ -1,0 +1,163 @@
+- name: Verify
+  hosts: all
+  tasks:
+
+    - name: Lookup installation for 'bob'
+      stat:
+        path: "home/bob/.oh-my-zsh"
+      register: bob_install
+
+    - name: Ensure installation exists for 'bob'
+      fail:
+        msg: "Failed to find omz installation at 'home/bob/.oh-my-zsh'!"
+      when: not bob_install.stat.exists
+
+    - name: Lookup installation for 'alice'
+      stat:
+        path: "home/alice/.oh-my-zsh"
+      register: alice_install
+
+    - name: Ensure installation exists for 'alice'
+      fail:
+        msg: "Failed to find omz installation at 'home/alice/.oh-my-zsh'!"
+      when: not alice_install.stat.exists
+
+    - name: Check if omz is sourced for 'bob'
+      ansible.builtin.lineinfile:
+        path: "home/bob/.zshrc"
+        line: "source $ZSH/oh-my-zsh.sh"
+        state: absent
+      check_mode: true
+      changed_when: false
+      register: bob_omz_source
+
+    - name: Ensure omz is sourced for 'bob'
+      fail:
+        msg: "Bob's .zshrc file does not source 'oh-my-zsh.sh'!"
+      when: not bob_omz_source.found
+
+    - name: Check if omz is sourced for 'alice'
+      ansible.builtin.lineinfile:
+        path: "home/alice/.zshrc"
+        line: "source $ZSH/oh-my-zsh.sh"
+        state: absent
+      check_mode: true
+      changed_when: false
+      register: alice_omz_source
+
+    - name: Ensure omz is sourced for 'alice'
+      fail:
+        msg: "Alice's .zshrc file does not source 'oh-my-zsh.sh'!"
+      when:  not alice_omz_source.found
+
+    - name: Check if update mode is configured for 'bob'
+      ansible.builtin.lineinfile:
+        path: "home/bob/.zshrc"
+        line: "^zstyle ':omz:update' mode"
+        state: absent
+      check_mode: true
+      changed_when: false
+      register: bob_omz_update_mode
+
+    - name: Ensure no update mode for 'bob'
+      fail:
+        msg: "Bob's .zshrc file has update mode configuration!"
+      when: bob_omz_update_mode.found > 0
+
+    - name: Check if update frequency is configured for 'bob'
+      ansible.builtin.lineinfile:
+        path: "home/bob/.zshrc"
+        line: "^zstyle ':omz:update' frequency"
+        state: absent
+      check_mode: true
+      changed_when: false
+      register: bob_omz_update_frequency
+
+    - name: Ensure no update frequency for 'bob'
+      fail:
+        msg: "Bob's .zshrc file has update frequency configuration!"
+      when: bob_omz_update_frequency.found > 0
+
+    - name: Check if update cooldown is configured for 'bob'
+      ansible.builtin.lineinfile:
+        path: "home/bob/.zshrc"
+        line: "^zstyle ':omz:update' cooldown"
+        state: absent
+      check_mode: true
+      changed_when: false
+      register: bob_omz_update_cooldown
+
+    - name: Ensure no update cooldown for 'bob'
+      fail:
+        msg: "Bob's .zshrc file has update cooldown configuration!"
+      when:  bob_omz_update_cooldown.found > 0
+
+    - name: Check if update verbosity is configured for 'bob'
+      ansible.builtin.lineinfile:
+        path: "home/bob/.zshrc"
+        line: "^zstyle ':omz:update' verbosity"
+        state: absent
+      check_mode: true
+      changed_when: false
+      register: bob_omz_update_verbosity
+
+    - name: Ensure no update verbosity for 'bob'
+      fail:
+        msg: "Bob's .zshrc file has update verbosity configuration!"
+      when: bob_omz_update_verbosity.found > 0
+
+    - name: Check if update mode is configured for 'alice'
+      ansible.builtin.lineinfile:
+        path: "home/alice/.zshrc"
+        line: "^zstyle ':omz:update' mode reminder"
+        state: absent
+      check_mode: true
+      changed_when: false
+      register: alice_omz_update_mode
+
+    - name: Ensure update mode is set for 'alice'
+      fail:
+        msg: "Alice's .zshrc file is missing update mode configuration!"
+      when: alice_omz_update_mode.found == 1
+
+    - name: Check if update frequency is configured for 'alice'
+      ansible.builtin.lineinfile:
+        path: "home/alice/.zshrc"
+        line: "^zstyle ':omz:update' frequency 4"
+        state: absent
+      check_mode: true
+      changed_when: false
+      register: alice_omz_update_frequency
+
+    - name: Ensure update frequency is set for 'alice'
+      fail:
+        msg: "Alice's .zshrc file is missing update frequency configuration!"
+      when: alice_omz_update_frequency.found == 1
+
+    - name: Check if update cooldown is configured for 'alice'
+      ansible.builtin.lineinfile:
+        path: "home/alice/.zshrc"
+        line: "^zstyle ':omz:update' cooldown 10"
+        state: absent
+      check_mode: true
+      changed_when: false
+      register: alice_omz_update_cooldown
+
+    - name: Ensure update cooldown is set for 'alice'
+      fail:
+        msg: "Alice's .zshrc file is missing update cooldown configuration!"
+      when: alice_omz_update_cooldown.found == 1
+
+    - name: Check if update verbosity is configured for 'alice'
+      ansible.builtin.lineinfile:
+        path: "home/alice/.zshrc"
+        line: "^zstyle ':omz:update' verbosity minimal"
+        state: absent
+      check_mode: true
+      changed_when: false
+      register: alice_omz_update_verbosity
+
+    - name: Ensure update verbosity is set for 'alice'
+      fail:
+        msg: "Alice's .zshrc file is missing update verbosity configuration!"
+      when: alice_omz_update_verbosity.found == 1

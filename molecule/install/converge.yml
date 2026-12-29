@@ -1,0 +1,16 @@
+---
+- name: Converge
+  hosts: all
+  become: true
+  gather_facts: true
+  roles:
+  - role: hth.omz
+    vars:
+      omz:
+        - user: alice
+          updates:
+            mode: reminder
+            frequency: 4
+            cooldown: 10
+            verbosity: minimal
+        - user: bob

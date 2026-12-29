@@ -1,0 +1,24 @@
+- name: Prepare for role testing
+  hosts: all
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Install dependencies
+      ansible.builtin.apt:
+        name:
+          - zsh
+          - git
+
+    - name: Create user 'alice'
+      ansible.builtin.user:
+        name: alice
+        shell: /bin/zsh
+
+    - name: Create user 'bob'
+      ansible.builtin.user:
+        name: bob
+        shell: /bin/zsh
